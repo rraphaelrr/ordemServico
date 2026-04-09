@@ -1,0 +1,12 @@
+{
+  "ordens": [
+    {
+      "id": 1,
+      "cliente": "João",
+      "descricao": "Troca de peça",
+      "valor_estimado": 150,
+      "status": "Aberta",
+      "data_criacao": "2026-04-09T10:00:00"
+    }
+  ]
+}

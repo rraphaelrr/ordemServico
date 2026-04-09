@@ -1,36 +1,166 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend - Ordens de Serviço
 
-## Getting Started
+Este projeto é a interface web para gerenciamento de Ordens de Serviço. Ele consome a API desenvolvida no backend e permite criar, visualizar, filtrar e atualizar ordens.
 
-First, run the development server:
+O foco principal foi organização de código, separação de responsabilidades e funcionamento das funcionalidades.
+
+---
+
+## Tecnologias utilizadas
+
+* Next.js (App Router)
+* TypeScript
+* Context API (estado global)
+* Tailwind CSS
+* Fetch API
+
+---
+
+## Como rodar o projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/rraphaelrr/ordemServico
+```
+
+### 2. Acessar a pasta
+
+```bash
+cd nome-do-projeto
+```
+
+### 3. Instalar dependências
+
+```bash
+npm install
+```
+
+### 4. Rodar o projeto
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A aplicação ficará disponível em:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Dependência do backend
 
-To learn more about Next.js, take a look at the following resources:
+Este projeto depende da API rodando localmente.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Certifique-se de que o backend está ativo em:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+[http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Fluxo da aplicação
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Ao acessar a aplicação, um modal de login é exibido
+* O usuário informa um nome
+* O frontend chama o endpoint /auth/login
+* O token retornado é armazenado
+* As próximas requisições utilizam Authorization Bearer Token
+
+---
+
+## Funcionalidades
+
+### Listagem de ordens
+
+Exibe:
+
+* ID
+* Cliente
+* Descrição
+* Status
+* Data de criação
+* Valor estimado
+
+### Criar ordem
+
+Permite cadastrar uma nova ordem com:
+
+* Cliente
+* Descrição
+* Valor estimado
+* Status inicial
+
+A ordem aparece automaticamente na listagem após criação.
+
+### Filtros
+
+* Por cliente
+* Por status
+
+### Ordenação
+
+* Por valor
+* Por data de criação
+
+### Busca por ID
+
+Permite buscar uma ordem específica pelo ID.
+
+### Atualização de status
+
+Cada ordem pode ter seu status atualizado diretamente pela interface.
+
+---
+
+## Estrutura do projeto
+
+```
+src/
+  app/
+    page.tsx
+    layout.tsx
+
+  components/
+    OrdemCard.tsx
+    OrdemForm.tsx
+    Filtros.tsx
+    LoginModal.tsx
+
+  context/
+    OrdensContext.tsx
+
+  hooks/
+    useOrdens.ts
+
+  services/
+    api.ts
+
+  types/
+    ordem.ts
+```
+
+---
+
+## Testes manuais
+
+Para validar o funcionamento:
+
+1. Abrir a aplicação
+2. Fazer login
+3. Criar uma nova ordem
+4. Verificar se aparece na lista
+5. Filtrar por cliente
+6. Filtrar por status
+7. Buscar por ID
+8. Alterar o status de uma ordem
+9. Recarregar a página
+
+---
+
+## Decisões técnicas
+
+* Context API foi utilizada por ser suficiente para o escopo
+* Fetch foi utilizado para manter simplicidade
+* Separação por camadas facilita manutenção
+* Regras de negócio mais complexas ficam no backend
+
